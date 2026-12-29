@@ -1,0 +1,254 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" uid="uid://w7m6tehvvy3g" path="res://Scenes/Prefabs/player.tscn" id="2_lpo2y"]
+[ext_resource type="PackedScene" uid="uid://bfmh3fm2de78o" path="res://Scenes/Prefabs/Coin.tscn" id="3_nht2m"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="5_8107p"]
+[ext_resource type="Script" uid="uid://domyi75bwl5ad" path="res://Scripts/GameUI.gd" id="6_um0jo"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/Jersey10-Regular.ttf" id="10_medium"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/Jersey10-Regular.ttf" id="11_bold"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/LevelFinishDoor.tscn" id="12_door"]
+[ext_resource type="PackedScene" path="res://Scenes/Levels/Level_05.tscn" id="13_next"]
+
+
+[ext_resource type="PackedScene" path="res://Scenes/Visuals/Level_04_Visuals.tscn" id="environment_visuals"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Enemy.tscn" id="enemy"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/MovingPlatform.tscn" id="mover"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Laser.tscn" id="laser"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Checkpoint.tscn" id="flag"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/DialogueTrigger.tscn" id="talk"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/ArylVision.tscn" id="vision"]
+[ext_resource type="PackedScene" path="res://Scenes/Prefabs/Echo.tscn" id="echo"]
+[ext_resource type="VideoStream" path="res://Assets/Videos/level_04_to_05.ogv" id="endvideo"]
+
+[sub_resource type="RectangleShape2D" id="BoundsShape"]
+size = Vector2(32, 1600)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gs0qk"]
+texture = ExtResource("5_8107p")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 0, -32, 0)
+4:0/0 = 0
+4:1/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+2:5/0 = 0
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_ywwrl"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_gs0qk")
+
+[node name="Level_04" type="Node2D"]
+
+[node name="LevelFinishDoor" parent="." instance=ExtResource("12_door")]
+z_index = 1
+position = Vector2(5690, 400)
+next_scene = ExtResource("13_next")
+ending_video = ExtResource("endvideo")
+
+[node name="Player" parent="." instance=ExtResource("2_lpo2y")]
+attack_enabled = true
+z_index = 1
+position = Vector2(150, 318)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(16, 36)
+limit_left = 0
+limit_right = 5824
+limit_bottom = 600
+limit_top = -160
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.15
+drag_right_margin = 0.4
+drag_bottom_margin = 0.25
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Traps" type="TileMapLayer" parent="Level" groups=["Traps"]]
+collision_enabled = false
+self_modulate = Color(1, 1, 1, 0)
+use_parent_material = true
+tile_map_data = PackedByteArray()
+
+[node name="Ground" type="TileMapLayer" parent="Level"]
+self_modulate = Color(1, 1, 1, 0)
+use_parent_material = true
+tile_map_data = PackedByteArray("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")
+tile_set = SubResource("TileSet_ywwrl")
+
+[node name="SpawnPoint" type="Marker2D" parent="Level"]
+unique_name_in_owner = true
+position = Vector2(174, 440)
+
+[node name="TutorialText" type="Node2D" parent="."]
+
+[node name="LevelTitle" type="Label" parent="TutorialText"]
+offset_left = 32.0
+offset_top = 112.0
+offset_right = 472.0
+offset_bottom = 252.0
+theme_override_colors/font_color = Color(1, 0.95, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.17, 0.36, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("11_bold")
+theme_override_font_sizes/font_size = 32
+text = "AYNA BOYUTU"
+horizontal_alignment = 0
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="Enemy" parent="Hazards" instance=ExtResource("enemy")]
+position = Vector2(720, 448)
+patrol_distance = 90.0
+speed = 90.0
+
+[node name="MovingPlatform" parent="Hazards" instance=ExtResource("mover")]
+modulate = Color(1.0, 0.84, 0.96, 1)
+position = Vector2(1042, 448)
+travel = Vector2(286, 0)
+cycle_time = 5.0
+
+[node name="Checkpoint" parent="Hazards" instance=ExtResource("flag")]
+position = Vector2(1540, 448)
+
+[node name="Enemy2" parent="Hazards" instance=ExtResource("enemy")]
+position = Vector2(2880, 384)
+patrol_distance = 60.0
+speed = 70.0
+
+[node name="Checkpoint2" parent="Hazards" instance=ExtResource("flag")]
+position = Vector2(3850, 448)
+
+[node name="MovingPlatform2" parent="Hazards" instance=ExtResource("mover")]
+modulate = Color(1.0, 0.84, 0.96, 1)
+position = Vector2(4185, 448)
+travel = Vector2(0, -120)
+cycle_time = 4.0
+
+[node name="MovingPlatform3" parent="Hazards" instance=ExtResource("mover")]
+modulate = Color(1.0, 0.84, 0.96, 1)
+position = Vector2(4432, 448)
+travel = Vector2(256, 0)
+cycle_time = 5.0
+
+[node name="Checkpoint3" parent="Hazards" instance=ExtResource("flag")]
+position = Vector2(4910, 448)
+
+[node name="Laser" parent="Hazards" instance=ExtResource("laser")]
+position = Vector2(5080, 448)
+on_time = 1.4
+off_time = 1.1
+start_offset = 0.0
+
+[node name="Laser2" parent="Hazards" instance=ExtResource("laser")]
+position = Vector2(5240, 448)
+on_time = 1.4
+off_time = 1.1
+start_offset = 1.2
+
+[node name="Enemy3" parent="Hazards" instance=ExtResource("enemy")]
+position = Vector2(5460, 448)
+patrol_distance = 110.0
+speed = 140.0
+
+[node name="Echo" parent="Hazards" instance=ExtResource("echo")]
+start_x = 1860.0
+end_x = 3760.0
+
+[node name="Coin1" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(720, 320)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(1185, 330)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(2110, 250)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(2440, 250)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(3170, 190)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(3390, 250)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(3600, 310)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(4185, 230)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(4560, 330)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("3_nht2m")]
+position = Vector2(5460, 310)
+
+[node name="Story" type="Node2D" parent="."]
+
+[node name="Talk1" parent="Story" instance=ExtResource("talk")]
+position = Vector2(330, 448)
+lines = PackedStringArray("Lyra: Kristaller gücüme karşılık veriyor. Artık onları fırlatabilirim.")
+
+[node name="ArylVision2" parent="Story" instance=ExtResource("vision")]
+z_index = 1
+position = Vector2(1790, 448)
+
+[node name="Talk2" parent="Story" instance=ExtResource("talk")]
+position = Vector2(1640, 448)
+lines = PackedStringArray("Aryl: Ayna boyutuna hoş geldin. Burada attığın her adım peşinden gelir.", "Lyra: Yankım beni izliyor. Durmamalıyım!")
+vision = NodePath("../ArylVision2")
+
+[node name="Hint1" type="Label" parent="TutorialText"]
+offset_left = 440.0
+offset_top = 150.0
+offset_right = 900.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(1, 0.95, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.17, 0.36, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("10_medium")
+theme_override_font_sizes/font_size = 32
+text = "X: Kristal at"
+
+[node name="LevelBounds" type="StaticBody2D" parent="."]
+editor_description = "Haritanın iki ucundaki görünmez duvarlar."
+
+[node name="Left" type="CollisionShape2D" parent="LevelBounds"]
+position = Vector2(-16, 200)
+shape = SubResource("BoundsShape")
+
+[node name="Right" type="CollisionShape2D" parent="LevelBounds"]
+position = Vector2(5840, 200)
+shape = SubResource("BoundsShape")
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="GameUI" type="Control" parent="UserInterface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_um0jo")
+
+[node name="LevelVisuals" parent="." instance=ExtResource("environment_visuals")]

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/ArylVision.gd" id="s"]
+[ext_resource type="SpriteFrames" path="res://CosmicAgentAssets/characters/aryl/aryl_frames.tres" id="fr"]
+
+[node name="ArylVision" type="Node2D"]
+script = ExtResource("s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 4
+modulate = Color(1, 1, 1, 0.88)
+position = Vector2(0, -64.5)
+scale = Vector2(0.52, 0.52)
+sprite_frames = ExtResource("fr")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+

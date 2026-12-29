@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Echo.gd" id="s"]
+[ext_resource type="SpriteFrames" path="res://CosmicAgentAssets/characters/aryl/aryl_frames.tres" id="fr"]
+
+[node name="Echo" type="Area2D"]
+z_index = 1
+script = ExtResource("s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 4
+modulate = Color(0.78, 0.8, 1, 0.75)
+position = Vector2(0, -64.5)
+scale = Vector2(0.52, 0.52)
+sprite_frames = ExtResource("fr")
+animation = &"Idle"
+autoplay = "Idle"
+

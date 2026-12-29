@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/MovingPlatform.gd" id="s"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/props/cosmic_platform.png" id="t"]
+
+[sub_resource type="AtlasTexture" id="F0"]
+atlas = ExtResource("t")
+region = Rect2(0, 0, 248, 68)
+
+[sub_resource type="AtlasTexture" id="F1"]
+atlas = ExtResource("t")
+region = Rect2(248, 0, 248, 68)
+
+[sub_resource type="AtlasTexture" id="F2"]
+atlas = ExtResource("t")
+region = Rect2(496, 0, 248, 68)
+
+[sub_resource type="AtlasTexture" id="F3"]
+atlas = ExtResource("t")
+region = Rect2(744, 0, 248, 68)
+
+[sub_resource type="AtlasTexture" id="F4"]
+atlas = ExtResource("t")
+region = Rect2(992, 0, 248, 68)
+
+[sub_resource type="AtlasTexture" id="F5"]
+atlas = ExtResource("t")
+region = Rect2(1240, 0, 248, 68)
+
+[sub_resource type="AtlasTexture" id="F6"]
+atlas = ExtResource("t")
+region = Rect2(1488, 0, 248, 68)
+
+[sub_resource type="AtlasTexture" id="F7"]
+atlas = ExtResource("t")
+region = Rect2(1736, 0, 248, 68)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("F0")}, {"duration": 1.0, "texture": SubResource("F1")}, {"duration": 1.0, "texture": SubResource("F2")}, {"duration": 1.0, "texture": SubResource("F3")}, {"duration": 1.0, "texture": SubResource("F4")}, {"duration": 1.0, "texture": SubResource("F5")}, {"duration": 1.0, "texture": SubResource("F6")}, {"duration": 1.0, "texture": SubResource("F7")}], "loop": true, "name": &"Glow", "speed": 8.0}]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(140, 20)
+
+[node name="MovingPlatform" type="AnimatableBody2D"]
+script = ExtResource("s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, 26)
+scale = Vector2(1, 1)
+sprite_frames = SubResource("Frames")
+animation = &"Glow"
+autoplay = "Glow"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("Shape")
+one_way_collision = true

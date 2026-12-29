@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/PauseMenu.gd" id="s"]
+[ext_resource type="Theme" path="res://Scenes/UI/CosmicTheme.tres" id="th"]
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("th")
+script = ExtResource("s")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16, 0.1, 0.24, 0.55)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+texture_filter = 1
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Center/Panel/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Duraklatıldı"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.851, 0.282, 0.478, 1)
+
+[node name="ResumeButton" type="Button" parent="Center/Panel/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_filter = 1
+text = "Devam Et"
+
+[node name="RestartButton" type="Button" parent="Center/Panel/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_filter = 1
+text = "Bölümü Yeniden Başlat"
+
+[node name="MusicButton" type="Button" parent="Center/Panel/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_filter = 1
+text = "Müzik: Açık"
+
+[node name="MenuButton" type="Button" parent="Center/Panel/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(290, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_filter = 1
+text = "Ana Menü"
+
+[connection signal="pressed" from="Center/Panel/Buttons/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Center/Panel/Buttons/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Center/Panel/Buttons/MusicButton" to="." method="_on_music_pressed"]
+[connection signal="pressed" from="Center/Panel/Buttons/MenuButton" to="." method="_on_menu_pressed"]

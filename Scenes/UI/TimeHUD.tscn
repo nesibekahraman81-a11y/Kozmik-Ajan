@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/clock.png" id="k_clock"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/gem.png" id="k_gem"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/bar_time.png" id="k_bar_time"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/bar_back.png" id="k_bar_back"]
+[ext_resource type="Script" path="res://Scripts/TimeHUD.gd" id="s"]
+[ext_resource type="Theme" path="res://Scenes/UI/CosmicTheme.tres" id="th"]
+
+[sub_resource type="StyleBoxTexture" id="back"]
+texture = ExtResource("k_bar_back")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxTexture" id="fill"]
+texture = ExtResource("k_bar_time")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[node name="TimeHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("th")
+script = ExtResource("s")
+
+[node name="Tint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1, 0.3, 0.55, 0.2)
+
+[node name="Crystal" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 38.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("k_gem")
+
+[node name="Count" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 14.0
+offset_right = 120.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.165, 0.102, 0.251, 1)
+theme_override_constants/outline_size = 4
+text = "00"
+
+[node name="Clock" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 18.0
+offset_top = 48.0
+offset_right = 40.0
+offset_bottom = 70.0
+mouse_filter = 2
+texture = ExtResource("k_clock")
+
+[node name="Bar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 48.0
+offset_top = 53.0
+offset_right = 140.0
+offset_bottom = 65.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("back")
+theme_override_styles/fill = SubResource("fill")
+max_value = 2.5
+step = 0.01
+value = 2.5
+show_percentage = false

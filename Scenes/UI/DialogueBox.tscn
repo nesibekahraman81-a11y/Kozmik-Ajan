@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/panel.png" id="k_panel"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/gem.png" id="k_gem"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/face_aryl.png" id="k_face_aryl"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/face_lyra.png" id="k_face_lyra"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/portrait.png" id="k_portrait"]
+[ext_resource type="Script" path="res://Scripts/DialogueBox.gd" id="s"]
+[ext_resource type="Theme" path="res://Scenes/UI/CosmicTheme.tres" id="th"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/characters/agent_portrait.png" id="ly"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/characters/aryl/aryl_portrait.png" id="ar"]
+
+[sub_resource type="StyleBoxTexture" id="slim"]
+texture = ExtResource("k_panel")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="pframe"]
+texture = ExtResource("k_portrait")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="plain"]
+
+[node name="DialogueBox" type="Control" groups=["Dialogue"]]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("th")
+script = ExtResource("s")
+
+[node name="Panel" type="PanelContainer" parent="."]
+theme_override_styles/panel = SubResource("slim")
+texture_filter = 1
+layout_mode = 1
+mouse_filter = 2
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_right = 400.0
+offset_top = 84.0
+offset_bottom = 184.0
+
+[node name="Row" type="HBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="LyraFrame" type="PanelContainer" parent="Panel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_vertical = 4
+texture_filter = 1
+theme_override_styles/panel = SubResource("pframe")
+
+[node name="Lyra" type="TextureRect" parent="Panel/Row/LyraFrame"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("k_face_lyra")
+expand_mode = 1
+texture_filter = 1
+stretch_mode = 3
+
+[node name="Content" type="VBoxContainer" parent="Panel/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="NameTag" type="PanelContainer" parent="Panel/Row/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+texture_filter = 1
+theme_override_styles/panel = SubResource("plain")
+
+[node name="SpeakerName" type="Label" parent="Panel/Row/Content/NameTag"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Lyra"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.851, 0.282, 0.478, 1)
+
+[node name="Text" type="Label" parent="Panel/Row/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 32
+text = ""
+horizontal_alignment = 0
+custom_minimum_size = Vector2(0, 56)
+
+[node name="ArylFrame" type="PanelContainer" parent="Panel/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_vertical = 4
+texture_filter = 1
+theme_override_styles/panel = SubResource("pframe")
+
+[node name="Aryl" type="TextureRect" parent="Panel/Row/ArylFrame"]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("k_face_aryl")
+expand_mode = 1
+flip_h = true
+texture_filter = 1
+stretch_mode = 3
+
+[node name="Hint" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 192.0
+offset_right = 396.0
+offset_bottom = 224.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Keys" type="Label" parent="Hint"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.29, 0.17, 0.36, 1)
+theme_override_constants/outline_size = 4
+text = "Enter: devam   Esc: geç"
+
+[node name="NextIcon" type="TextureRect" parent="Hint"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("k_gem")
+stretch_mode = 3

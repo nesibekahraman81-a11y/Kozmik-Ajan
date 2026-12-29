@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyti38f0lagf2"]
+
+[ext_resource type="Script" uid="uid://dlsrb11rgmv50" path="res://Scripts/LevelFinishDoor.gd" id="1_bto8y"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/portal/portal_animated_sheet.png" id="2_v64bf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34g1n"]
+size = Vector2(66, 80)
+
+[sub_resource type="AtlasTexture" id="NewPortal0"]
+atlas = ExtResource("2_v64bf")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="SpriteFrames" id="NewPortalFrames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("NewPortal0")}], "loop": false, "name": &"Portal", "speed": 1.0}]
+
+[node name="LevelFinishDoor" type="Area2D"]
+script = ExtResource("1_bto8y")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -69)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("NewPortalFrames")
+animation = &"Portal"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_34g1n")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

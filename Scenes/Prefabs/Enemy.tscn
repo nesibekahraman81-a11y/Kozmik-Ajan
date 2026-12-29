@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemy.gd" id="s"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/enemies/void_shade.png" id="t"]
+
+[sub_resource type="AtlasTexture" id="F0"]
+atlas = ExtResource("t")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F1"]
+atlas = ExtResource("t")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F2"]
+atlas = ExtResource("t")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F3"]
+atlas = ExtResource("t")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F4"]
+atlas = ExtResource("t")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="F5"]
+atlas = ExtResource("t")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("F0")}, {"duration": 1.0, "texture": SubResource("F1")}, {"duration": 1.0, "texture": SubResource("F2")}, {"duration": 1.0, "texture": SubResource("F3")}], "loop": true, "name": &"Walk", "speed": 7.0}, {"frames": [{"duration": 1.0, "texture": SubResource("F4")}, {"duration": 1.0, "texture": SubResource("F5")}], "loop": false, "name": &"Squash", "speed": 10.0}]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(56, 50)
+
+[node name="Enemy" type="Area2D"]
+script = ExtResource("s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -37.5)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("Frames")
+animation = &"Walk"
+autoplay = "Walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -26)
+shape = SubResource("Shape")

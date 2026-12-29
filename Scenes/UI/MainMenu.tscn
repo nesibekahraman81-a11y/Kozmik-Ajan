@@ -1,0 +1,335 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/title.png" id="k_title"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/key.png" id="k_key"]
+[ext_resource type="Script" path="res://Scripts/MainMenu.gd" id="s"]
+[ext_resource type="Theme" path="res://Scenes/UI/CosmicTheme.tres" id="th"]
+[ext_resource type="Shader" path="res://Shaders/palette.gdshader" id="palette"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/backgrounds/bg_far_sky.png" id="bg0"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/backgrounds/bg_mid_mountains.png" id="bg1"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/backgrounds/evrenler/yakin_temiz.png" id="bg2"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/characters/agent_portrait.png" id="ly"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/ui/kit/ground_strip.png" id="ground_strip"]
+
+[sub_resource type="ShaderMaterial" id="PaletteFarSky"]
+shader = ExtResource("palette")
+shader_parameter/dark_color = Color(0.502, 0.627, 0.808, 1)
+shader_parameter/mid_color = Color(0.698, 0.776, 0.878, 1)
+shader_parameter/light_color = Color(1.000, 0.910, 0.808, 1)
+shader_parameter/darkest = 0.54
+shader_parameter/lightest = 0.82
+shader_parameter/amount = 0.85
+shader_parameter/opacity = 1
+
+[sub_resource type="ShaderMaterial" id="PaletteMidMountains"]
+shader = ExtResource("palette")
+shader_parameter/dark_color = Color(0.439, 0.541, 0.659, 1)
+shader_parameter/mid_color = Color(0.525, 0.627, 0.714, 1)
+shader_parameter/light_color = Color(0.627, 0.722, 0.769, 1)
+shader_parameter/darkest = 0.56
+shader_parameter/lightest = 0.66
+shader_parameter/amount = 0.9
+shader_parameter/opacity = 1
+
+[sub_resource type="ShaderMaterial" id="PaletteNearTree"]
+shader = ExtResource("palette")
+shader_parameter/dark_color = Color(0.424, 0.259, 0.275, 1)
+shader_parameter/mid_color = Color(0.839, 0.525, 0.518, 1)
+shader_parameter/light_color = Color(0.980, 0.769, 0.690, 1)
+shader_parameter/darkest = 0.32
+shader_parameter/lightest = 0.8
+shader_parameter/amount = 0.45
+shader_parameter/opacity = 1
+
+[sub_resource type="StyleBoxTexture" id="keybox"]
+texture = ExtResource("k_key")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("th")
+script = ExtResource("s")
+
+[node name="FarSky" type="TextureRect" parent="."]
+material = SubResource("PaletteFarSky")
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("bg0")
+expand_mode = 1
+stretch_mode = 6
+[node name="MidMountains" type="TextureRect" parent="."]
+material = SubResource("PaletteMidMountains")
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("bg1")
+expand_mode = 1
+stretch_mode = 6
+[node name="NearTree" type="TextureRect" parent="."]
+material = SubResource("PaletteNearTree")
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("bg2")
+expand_mode = 1
+stretch_mode = 6
+[node name="Ground" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -104.0
+mouse_filter = 2
+texture = ExtResource("ground_strip")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Lyra" type="TextureRect" parent="."]
+texture_filter = 4
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 164.7
+offset_top = -291.0
+offset_right = 335.3
+offset_bottom = -101.0
+mouse_filter = 2
+texture = ExtResource("ly")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.44
+anchor_right = 0.98
+anchor_bottom = 1.0
+offset_bottom = -84.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="TextureRect" parent="Menu"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("k_title")
+
+[node name="Gap" type="Control" parent="Menu"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_filter = 1
+text = "Başla"
+
+[node name="HelpButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_filter = 1
+text = "Nasıl Oynanır?"
+
+[node name="QuitButton" type="Button" parent="Menu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_filter = 1
+text = "Çıkış"
+
+[node name="HelpPanel" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16, 0.1, 0.24, 0.6)
+
+[node name="Center" type="CenterContainer" parent="HelpPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="HelpPanel/Center"]
+layout_mode = 2
+texture_filter = 1
+
+[node name="Content" type="VBoxContainer" parent="HelpPanel/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Title" type="Label" parent="HelpPanel/Center/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Nasıl Oynanır?"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.851, 0.282, 0.478, 1)
+
+[node name="Story" type="Label" parent="HelpPanel/Center/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Kristalleri topla, portallardan geç ve sana\ntıpatıp benzeyen yabancının izini sür."
+horizontal_alignment = 1
+
+[node name="Keys" type="GridContainer" parent="HelpPanel/Center/Panel/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Key1" type="PanelContainer" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_filter = 1
+theme_override_styles/panel = SubResource("keybox")
+
+[node name="Label" type="Label" parent="HelpPanel/Center/Panel/Content/Keys/Key1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.478, 0.2, 0.333, 1)
+theme_override_font_sizes/font_size = 32
+text = "Sol / Sağ ok"
+horizontal_alignment = 1
+
+[node name="Text1" type="Label" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Hareket et"
+horizontal_alignment = 0
+
+[node name="Key2" type="PanelContainer" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_filter = 1
+theme_override_styles/panel = SubResource("keybox")
+
+[node name="Label" type="Label" parent="HelpPanel/Center/Panel/Content/Keys/Key2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.478, 0.2, 0.333, 1)
+theme_override_font_sizes/font_size = 32
+text = "Yukarı ok"
+horizontal_alignment = 1
+
+[node name="Text2" type="Label" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Zıpla"
+horizontal_alignment = 0
+
+[node name="Key3" type="PanelContainer" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_filter = 1
+theme_override_styles/panel = SubResource("keybox")
+
+[node name="Label" type="Label" parent="HelpPanel/Center/Panel/Content/Keys/Key3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.478, 0.2, 0.333, 1)
+theme_override_font_sizes/font_size = 32
+text = "Boşluk"
+horizontal_alignment = 1
+
+[node name="Text3" type="Label" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Basılı tut, zamanı yavaşlat"
+horizontal_alignment = 0
+
+[node name="Key4" type="PanelContainer" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_filter = 1
+theme_override_styles/panel = SubResource("keybox")
+
+[node name="Label" type="Label" parent="HelpPanel/Center/Panel/Content/Keys/Key4"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.478, 0.2, 0.333, 1)
+theme_override_font_sizes/font_size = 32
+text = "X"
+horizontal_alignment = 1
+
+[node name="Text4" type="Label" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Kristal at (4. bölümden sonra)"
+horizontal_alignment = 0
+
+[node name="Key5" type="PanelContainer" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+size_flags_horizontal = 8
+texture_filter = 1
+theme_override_styles/panel = SubResource("keybox")
+
+[node name="Label" type="Label" parent="HelpPanel/Center/Panel/Content/Keys/Key5"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.478, 0.2, 0.333, 1)
+theme_override_font_sizes/font_size = 32
+text = "Esc"
+horizontal_alignment = 1
+
+[node name="Text5" type="Label" parent="HelpPanel/Center/Panel/Content/Keys"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Duraklat"
+horizontal_alignment = 0
+
+[node name="Tip" type="Label" parent="HelpPanel/Center/Panel/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Gölgelerin üstüne zıpla, yanlarına değme.\nKristaller zaman gücünü doldurur."
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="HelpPanel/Center/Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(256, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_filter = 1
+text = "Geri"
+
+[connection signal="pressed" from="Menu/StartButton" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Menu/HelpButton" to="." method="_on_help_pressed"]
+[connection signal="pressed" from="Menu/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="HelpPanel/Center/Panel/Content/BackButton" to="." method="_on_back_pressed"]

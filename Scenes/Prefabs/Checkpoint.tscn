@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Checkpoint.gd" id="s"]
+[ext_resource type="Texture2D" path="res://CosmicAgentAssets/props/checkpoint.png" id="t"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(40, 120)
+
+[node name="Checkpoint" type="Area2D"]
+script = ExtResource("s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(10, -40)
+scale = Vector2(2.6, 2.6)
+texture = ExtResource("t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("Shape")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

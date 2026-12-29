@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/TimeShard.gd" id="s"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(18, 18)
+
+[node name="TimeShard" type="Area2D" groups=["Shards"]]
+z_index = 2
+script = ExtResource("s")
+
+[node name="Outline" type="Polygon2D" parent="."]
+color = Color(0.32, 0.14, 0.2, 1)
+polygon = PackedVector2Array(0, -22, 10, 0, 0, 22, -10, 0)
+
+[node name="Core" type="Polygon2D" parent="."]
+color = Color(1, 0.76, 0.32, 1)
+polygon = PackedVector2Array(0, -17, 7, 0, 0, 17, -7, 0)
+
+[node name="Shine" type="Polygon2D" parent="."]
+color = Color(1, 0.97, 0.86, 1)
+polygon = PackedVector2Array(0, -10, 3, 0, 0, 10, -3, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("Shape")
+

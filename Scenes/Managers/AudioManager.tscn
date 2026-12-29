@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://bssjjygu83iwl"]
+
+[ext_resource type="Script" uid="uid://da11xjja1ocm7" path="res://Scripts/AudioManager.gd" id="1_hp1cr"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/jump.wav" id="2_esrla"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/coin_pickup.wav" id="3_qes3j"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/hurt.wav" id="4_84782"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/level_complete.wav" id="5_84782"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/stomp.wav" id="stomp"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/checkpoint.wav" id="checkpoint"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/time_slow.wav" id="time_slow"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/time_resume.wav" id="time_resume"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/ui_click.wav" id="ui_click"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/respawn.wav" id="respawn"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/land.wav" id="land"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/shoot.wav" id="shoot"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/hit.wav" id="hit"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/aryl_dash.wav" id="aryl_dash"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/aryl_charge.wav" id="aryl_charge"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/aryl_shards.wav" id="aryl_shards"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/aryl_appear.wav" id="aryl_appear"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/aryl_defeat.wav" id="aryl_defeat"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/talk_lyra.wav" id="talk_lyra"]
+[ext_resource type="AudioStream" path="res://Assets/Sound/FX/talk_aryl.wav" id="talk_aryl"]
+
+[node name="AudioManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_hp1cr")
+
+[node name="JumpSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_esrla")
+volume_db = -3.0
+
+[node name="CoinPickup" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_qes3j")
+
+[node name="DeathSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_84782")
+volume_db = -3.0
+
+[node name="RespawnSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("respawn")
+volume_db = -6.0
+
+[node name="LevelCompleteSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_84782")
+volume_db = -4.0
+
+[node name="StompSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("stomp")
+volume_db = -3.0
+
+[node name="CheckpointSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("checkpoint")
+volume_db = -4.0
+
+[node name="TimeSlowSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("time_slow")
+volume_db = -4.0
+
+[node name="TimeResumeSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("time_resume")
+volume_db = -6.0
+
+[node name="UiClickSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("ui_click")
+volume_db = -6.0
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -11.0
+playback_type = 1
+
+[node name="LandSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("land")
+volume_db = -12.0
+
+[node name="ShootSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("shoot")
+volume_db = -7.0
+
+[node name="HitSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hit")
+volume_db = -4.0
+
+[node name="ArylDashSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("aryl_dash")
+volume_db = -5.0
+
+[node name="ArylChargeSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("aryl_charge")
+volume_db = -8.0
+
+[node name="ArylShardsSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("aryl_shards")
+volume_db = -6.0
+
+[node name="ArylAppearSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("aryl_appear")
+volume_db = -5.0
+
+[node name="ArylDefeatSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("aryl_defeat")
+volume_db = -3.0
+
+[node name="TalkLyraSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("talk_lyra")
+volume_db = -10.0
+
+[node name="TalkArylSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("talk_aryl")
+volume_db = -10.0

@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/DialogueTrigger.gd" id="s"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(60, 900)
+
+[node name="DialogueTrigger" type="Area2D"]
+script = ExtResource("s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -300)
+shape = SubResource("Shape")
+
