@@ -6,7 +6,7 @@
 
 Zamanı yavaşlatabilen bir uzay-zaman ajanının, kendisine tıpatıp benzeyen bir yabancının peşinde beş farklı evrenden geçtiği 2D platform oyunu.
 
-**Oyna:** [itch.io sayfası](ITCH_LINKINI_BURAYA_YAZ)
+**Oyna:** [itch.io sayfası](https://nesibe-kahraman.itch.io/kozmik-ajan)
 
 ![Lazerlerin arasından zamanı yavaşlatarak geçiş](docs/ekran/oynanis.gif)
 
@@ -96,14 +96,14 @@ flowchart LR
 
 ## Kurulum ve Çalıştırma
 
-Oyunu kurmadan, tarayıcıda oynamak için [itch.io sayfasını](ITCH_LINKINI_BURAYA_YAZ) açabilirsiniz.
+Oyunu kurmadan, tarayıcıda oynamak için [itch.io sayfasını](https://nesibe-kahraman.itch.io/kozmik-ajan) açabilirsiniz.
 
 Projeyi Godot'ta açmak için:
 
 1. [Godot 4.7](https://godotengine.org/download) veya üzerini indirin. Standart sürüm yeterlidir, .NET sürümü gerekmez.
 2. Depoyu bilgisayarınıza alın:
    ```bash
-   git clone GITHUB_LINKINI_BURAYA_YAZ
+   git clone https://github.com/nesibekahraman81-a11y/Kozmik-Ajan.git
    ```
    Git kullanmıyorsanız **Code > Download ZIP** seçeneğiyle indirip klasöre çıkarabilirsiniz.
 3. Godot'un proje listesinde **İçe Aktar** (Import) düğmesine basın ve `project.godot` dosyasını seçin.
@@ -155,7 +155,7 @@ Shaders/             Su ve arka plan shader'ları
 
 Bu projede yapay zekâ araçlarından yararlanıldı:
 
-- **Claude (Anthropic):** Final sürümündeki kodların büyük bölümü, 4. ve 5. bölümler, düşman ve dövüş sistemi, arayüz, shader'lar, müzik, ses efektleri ve geçiş videoları. Ayrıca Lyra'nın mevcut çiziminden hareket karelerinin üretilmesi, Aryl'ın renk uyarlaması ve hikâye metinlerinin yazımı.
+- **Claude (Anthropic):** Final sürümündeki kodların büyük bölümü, 4. ve 5. bölümler, düşman ve dövüş sistemi, arayüz, shader'lar, müzik, ses efektleri ve geçiş videoları. Ayrıca Lyra'nın mevcut çiziminden hareket karelerinin üretilmesi ve Aryl'ın renk uyarlaması.
 - **OpenAI Codex ve ChatGPT:** İlk üç bölümün geliştirilmesi sırasında kod desteği, planlama ve sorun çözme.
 - **Yapay zekâ destekli görsel araçlar:** Karakter ve çevre çizimlerinin hazırlanması.
 
